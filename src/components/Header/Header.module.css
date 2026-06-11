@@ -1,0 +1,216 @@
+.wrapper {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 10px 20px;
+  border-radius: var(--radius-full);
+  width: calc(100% - 48px);
+  max-width: var(--max-width);
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav.transparent {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.nav.scrolled {
+  background: rgba(248, 249, 246, 0.72);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.8) inset,
+    var(--shadow-nav);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.logo-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  transition: color 0.4s ease;
+  letter-spacing: -0.01em;
+}
+
+.nav.scrolled .logo-name {
+  color: var(--color-green-deep);
+}
+
+.logo-title {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.04em;
+  transition: color 0.4s ease;
+}
+
+.nav.scrolled .logo-title {
+  color: var(--color-text-light);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  color: rgba(255, 255, 255, 0.8);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+
+.nav.scrolled .link {
+  color: var(--color-text-secondary);
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+}
+
+.nav.scrolled .link:hover {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}
+
+.cta-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.nav.scrolled .cta-btn {
+  background: var(--color-green-dark);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.cta-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.nav.scrolled .cta-btn:hover {
+  background: var(--color-green-deep);
+  box-shadow: 0 4px 14px rgba(35, 77, 56, 0.3);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  background: none;
+  border: none;
+  margin-left: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+  transition: all var(--transition-base);
+}
+
+.nav.scrolled .hamburger span {
+  background: var(--color-green-deep);
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    top: 12px;
+  }
+
+  .nav {
+    width: calc(100% - 32px);
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(248, 249, 246, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    gap: 2px;
+    box-shadow: var(--shadow-nav);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .link {
+    color: var(--color-text-secondary);
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+  }
+
+  .link:hover {
+    background: var(--color-green-light);
+    color: var(--color-green-dark);
+  }
+
+  .cta-btn {
+    width: 100%;
+    background: var(--color-green-dark);
+    color: var(--color-white);
+    border-color: transparent;
+    margin-top: 4px;
+    padding: 11px 20px;
+  }
+
+  .cta-btn:hover {
+    background: var(--color-green-deep);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
