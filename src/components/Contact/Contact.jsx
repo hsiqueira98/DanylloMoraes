@@ -26,7 +26,7 @@ const IconPin = () => (
 const CONTACT_INFO = [
   { id: 'phone', label: 'Telefone / WhatsApp', value: '(63) 99987-0835', href: 'https://wa.me/5563999870835', icon: <IconPhone /> },
   { id: 'email', label: 'E-mail', value: 'dmldanyllo@gmail.com', href: 'mailto:dmldanyllo@gmail.com', icon: <IconMail /> },
-  { id: 'location', label: 'Localização', value: 'Colmeia & Palmas — Tocantins, TO', href: null, icon: <IconPin /> },
+  { id: 'location', label: 'Localização', value: 'Colmeia e Palmas — Tocantins', href: null, icon: <IconPin /> },
 ]
 
 export default function Contact() {
